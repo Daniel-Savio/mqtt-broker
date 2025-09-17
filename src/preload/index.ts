@@ -18,15 +18,24 @@ const API = {
     return ipcRenderer.invoke(IPC.SERVER.OFF);
   },
 
-  onClientConnected: () =>
-    ipcRenderer.on(IPC.BROKER.CONNECTED, (_event, id) => {
-      return id;
-    }),
+  onClientConnected: (callback: (id: string) => void) => {
+    const listener = (_event: any, id: string) => callback(id);
+    ipcRenderer.on(IPC.BROKER.CONNECTED, listener);
+    return () => ipcRenderer.removeListener(IPC.BROKER.CONNECTED, listener);
+  },
 
-  onClientDisconnected: () =>
-    ipcRenderer.on(IPC.BROKER.DISCONNECTED, (_event, id) => {
-      return id;
-    }),
+  onClientDisconnected: (callback: (id: string) => void) => {
+    const listener = (_event: any, id: string) => callback(id);
+    ipcRenderer.on(IPC.BROKER.DISCONNECTED, listener);
+    return () =>
+      ipcRenderer.removeListener(IPC.BROKER.DISCONNECTED, listener);
+  },
+
+  onLog: (callback: (logEntry: any) => void) => {
+    const listener = (_event: any, logEntry: any) => callback(logEntry);
+    ipcRenderer.on("log", listener);
+    return () => ipcRenderer.removeListener("log", listener);
+  },
 };
 
 contextBridge.exposeInMainWorld("App", API);

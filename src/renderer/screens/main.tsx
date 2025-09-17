@@ -19,7 +19,8 @@ import { toast } from "sonner";
 import { StatusResponse } from "shared/types";
 import { Button } from "renderer/components/ui/button";
 import { Switch } from "renderer/components/ui/switch";
-import { setServers } from "dns";
+import { Log } from "../components/log";
+import { ScrollArea } from "@radix-ui/react-scroll-area";
 
 const { App } = window;
 
@@ -54,9 +55,6 @@ export function MainScreen() {
     }
   }
 
-  console.log(App.onClientConnected());
-  console.log(App.onClientDisconnected());
-
   return (
     <main className="flex flex-col items-center justify-center h-screen p-8">
       <Toaster />
@@ -69,19 +67,22 @@ export function MainScreen() {
           </span>
         </AlertDescription>
       </Alert>
-      <div className="items-center w-full">
-        <div className="flex items-center gap-2">
-          <Switch checked={!server} onClick={toggleServer} />
+      <div className="w-full flex gap-8 items-baseline-last">
+        <div className=" gap-2">
+          <div className="flex items-center gap-2">
+            <Switch checked={!server} onClick={toggleServer} />
+          </div>
+
+          <h1 className="flex items-center gap-2 text-lg font-bold">
+            Server Status:{" "}
+            {server ? (
+              <PowerOff className="text-destructive" />
+            ) : (
+              <Power className="text-green-500" />
+            )}
+          </h1>
         </div>
 
-        <h1 className="flex items-center gap-2 text-lg font-bold">
-          Server Status:{" "}
-          {server ? (
-            <PowerOff className="text-destructive" />
-          ) : (
-            <Power className="text-green-500" />
-          )}
-        </h1>
         {!server && status && (
           <div className="mt-2  ">
             <h1 className="mt-2 font-bold ">Endereço IP:</h1>
@@ -102,10 +103,8 @@ export function MainScreen() {
           </div>
         )}
       </div>
-      <div className="p-8 w-full">
-        <Terminal className="size-6 text-fuchsia-300" />
-        <section className="m-3 bg-gray-900 p-2 w-full rounded"></section>
-      </div>
+
+      <Log />
     </main>
   );
 }

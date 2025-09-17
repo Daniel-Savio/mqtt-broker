@@ -23,3 +23,10 @@ export interface StatusResponse {
   ipAddress?: { wifi: string; ethernet: string };
   serverStatus?: string;
 }
+
+export interface LogEntry {
+  type: "connected" | "disconnected" | "subscribed" | "published";
+  clientId: string;
+  topic?: string;
+  payload?: string;
+}

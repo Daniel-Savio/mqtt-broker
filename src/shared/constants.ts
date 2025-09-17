@@ -17,5 +17,6 @@ export const IPC = {
     CONNECTED: "client-connected",
     DISCONNECTED: "client-disconnected",
     PUBLISH: "published-message",
+    LOG: "log",
   },
 };
