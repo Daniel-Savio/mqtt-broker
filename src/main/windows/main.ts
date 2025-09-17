@@ -44,6 +44,7 @@ export async function MainWindow() {
     window.webContents.send("log", {
       type: "connected",
       clientId: client.id,
+      timestamp: Date.now(),
     });
     console.log(`[CLIENT_CONNECTED] Client ID: ${client.id}`);
   });
@@ -52,6 +53,7 @@ export async function MainWindow() {
     window.webContents.send(IPC.BROKER.LOG, {
       type: "disconnected",
       clientId: client.id,
+      timestamp: Date.now(),
     });
     console.log(`[CLIENT_DISCONNECTED] Client ID: ${client.id}`);
   });
@@ -63,6 +65,7 @@ export async function MainWindow() {
         clientId: client.id,
         topic: packet.topic,
         payload: packet.payload.toString(),
+        timestamp: Date.now(),
       });
       console.log(
         `[MESSAGE_PUBLISHED] Client ID: ${client.id}, Topic: ${
@@ -77,6 +80,7 @@ export async function MainWindow() {
       type: "subscribed",
       clientId: client.id,
       topic: subscriptions.map((s) => s.topic).join(", "),
+      timestamp: Date.now(),
     });
     console.log(`[SUBSCRIBED] Client ID: ${client.id},`);
   });

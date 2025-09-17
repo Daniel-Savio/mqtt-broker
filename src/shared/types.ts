@@ -20,7 +20,7 @@ export interface WindowCreationByIPC {
 export interface StatusResponse {
   isSuccess: boolean;
   message: string;
-  ipAddress?: { wifi: string; ethernet: string };
+  ipAddress?: { wifi: string; ethernet: string; others: string[] };
   serverStatus?: string;
 }
 
@@ -29,4 +29,5 @@ export interface LogEntry {
   clientId: string;
   topic?: string;
   payload?: string;
+  timestamp: number;
 }

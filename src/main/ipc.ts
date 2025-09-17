@@ -13,7 +13,7 @@ const server: Server = createServer(broker.handle);
 
 const getIPAddress = () => {
   const interfaces = os.networkInterfaces();
-  const addresses = { wifi: "", ethernet: "" };
+  const addresses = { wifi: "", ethernet: "", others: [] as string[] };
   for (const iface in interfaces) {
     for (const alias of interfaces[iface]!) {
       if (alias.family === "IPv4" && !alias.internal) {
@@ -21,6 +21,8 @@ const getIPAddress = () => {
           addresses.wifi = alias.address;
         } else if (iface.toLowerCase().includes("ethernet")) {
           addresses.ethernet = alias.address;
+        } else {
+          addresses.others.push(alias.address);
         }
       }
     }
@@ -35,7 +37,7 @@ ipcMain.handle(IPC.SERVER.ON, async (): Promise<StatusResponse> => {
     });
     return {
       isSuccess: true,
-      message: `🚀 MQTT Broker started and listening on port ${port}`,
+      message: `MQTT Broker started and listening on port ${port} 🚀`,
       ipAddress: getIPAddress(),
       serverStatus: "Running",
     };
